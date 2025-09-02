@@ -1,0 +1,26 @@
+@model Movie
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Edit Movie Details</h1>
+    <div>
+        <form action="" method="post">
+        <label for="" class="form-label pt-3">Title</label>
+        <input type="text" class="form-control" asp-for="Title" required>
+        <label for="" class="form-label pt-3">Release Date</label>
+        <input type="date" class="form-control" asp-for="ReleaseDate" required>
+        <label for="" class="form-label pt-3">Genre</label>
+        <input type="text" class="form-control" asp-for="Genre" required>
+        <label for="" class="form-label pt-3">Price</label>
+        <input type="text" class="form-control" asp-for="price" required>
+        <button class="btn btn-primary mt-3">Submit</button>
+</form>
+    </div>
+</body>
+</html>

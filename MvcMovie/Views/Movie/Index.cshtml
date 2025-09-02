@@ -1,0 +1,40 @@
+@model System.Collections.Generic.List<Movie>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Index</h1>
+    <table class="table">
+        <tr>
+            <td>
+                <a class="btn btn-primary" asp-controller="Movie" asp-action="Create">New Movie</a>
+            </td>
+        </tr>
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Release Date</th>
+            <th>Genre</th>
+            <th>Price</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td><a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="Show Details">@movie.Id</a></td>
+                <td>@movie.Title</td>
+                <td>@movie.ReleaseDate</td>
+                <td>@movie.Genre</td>
+                <td>@movie.price</td>
+                <td><a asp-controller="Movie" asp-action="Edit" asp-route-id="@movie.Id" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="bi bi-pencil"></i></a></td>
+                <td><a asp-controller="Movie" asp-action="Delete" asp-route-id="@movie.Id" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="bi bi-trash3"></i></a></td>
+            </tr>
+        }
+    </table>
+</body>
+</html>
